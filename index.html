@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Doğum Günü Sürprizi</title>
+    <style>
+        body{ margin:0; height:100vh; background:white; display:flex; justify-content:center; align-items:center; flex-direction:column; font-family:Arial; }
+        .kutu{ width:150px; height:150px; background:#ff4d6d; position:relative; cursor:pointer; border-radius:10px; }
+        .kutu::before{ content:""; position:absolute; width:150px; height:30px; background:#ff758f; top:-30px; }
+        .kurdele{ position:absolute; width:20px; height:150px; background:white; left:65px; }
+        .yazi{ margin-top:20px; font-size:18px; }
+        .pasta{ display:none; font-size:80px; text-align:center; margin-top:20px; }
+        .but{ display:none; margin-top:20px; padding:12px 25px; font-size:18px; border:none; border-radius:20px; background:#ff4d6d; color:white; cursor:pointer; }
+        .anahtar{ display:none; font-size:70px; margin-top:20px; }
+        .hediyeKutu{ display:none; width:150px; height:150px; background:#4d96ff; position:relative; margin-top:20px; cursor:pointer; }
+        .hediyeKurdele{ position:absolute; width:25px; height:150px; background:#ffd93d; left:62px; }
+        .hediyeKurdele::before{ content:""; position:absolute; width:150px; height:25px; background:#ffd93d; left:-62px; top:62px; }
+        .kagit{ display:none; font-size:80px; margin-top:20px; cursor:pointer; }
+        .mesaj{ display:none; font-size:22px; margin-top:20px; text-align:center; font-weight:bold; color:#ff4d6d; }
+    </style>
+</head>
+<body>
+
+<div class="kutu" id="kutu" onclick="ac()"><div class="kurdele"></div></div>
+<div class="yazi" id="yazi">Kutuyu açmak için tıkla 🎁</div>
+<div class="pasta" id="pasta">🕯️🕯️🕯️<br>🎂</div>
+
+<button class="but" id="ufle" onclick="ufle()">Üfle 🕯️</button>
+<button class="but" id="dilim" onclick="dilimAl()">Dilim al 🍰</button>
+<button class="but" id="isir" onclick="isir()">Dilimi ısır 😋</button>
+<div class="anahtar" id="anahtar">🔑</div>
+<button class="but" id="hediye" onclick="hediyeGetir()">Hediyeyi getir 🎁</button>
+
+<div class="hediyeKutu" id="hediyeKutu"><div class="hediyeKurdele"></div></div>
+<button class="but" id="acButon" onclick="hediyeAc()">Hediyeyi aç 🎁</button>
+
+<div class="kagit" id="kagit" onclick="kagitAc()">📄</div>
+<div class="mesaj" id="mesaj"></div>
+
+<script>
+    function ac(){ kutu.style.display="none"; yazi.innerText="İyi ki doğdun 🎉"; pasta.style.display="block"; ufle.style.display="block"; }
+    function ufle(){ pasta.innerHTML="🎂"; yazi.innerText="Mumlar söndü 🎉"; ufle.style.display="none"; dilim.style.display="block"; }
+    function dilimAl(){ pasta.innerHTML="🍰"; yazi.innerText="Dilim hazır 😋"; dilim.style.display="none"; isir.style.display="block"; }
+    function isir(){ yazi.innerText="Bir anahtar buldun 🔑"; isir.style.display="none"; anahtar.style.display="block"; 
+        setTimeout(()=>{ anahtar.style.display="none"; yazi.style.display="none"; hediye.style.display="block"; },1500); }
+    function hediyeGetir(){ hediye.style.display="none"; hediyeKutu.style.display="block"; acButon.style.display="block"; }
+    function hediyeAc(){ hediyeKutu.style.display="none"; acButon.style.display="none"; kagit.style.display="block"; yazi.style.display="block"; yazi.innerText="Katlanmış bir kağıt buldun 📄"; }
+    function kagitAc(){ kagit.innerHTML="📜"; mesaj.style.display="block"; mesaj.innerText="Doğum günün kutlu olsun Ecrin. İyi ki varsın 💜"; }
+</script>
+
+</body>
+</html>
